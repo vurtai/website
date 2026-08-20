@@ -10,11 +10,11 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 
 const DETAIL: Record<ModuleKey, string> = {
   state:
-    "Every actor reads and writes the same typed record of the system and its environment. State is not reconstructed per call; it is the thing calls operate on.",
+    "Every actor operates against a shared, typed representation of system and world state. State is not reconstructed per call; it is the thing calls operate on.",
   permissions:
     "Authority is resolved before an action runs. The runtime answers whether this actor, in this state, may take this action — the model never grants itself capability.",
   routing:
-    "Requests are directed to the model, agent, or tool that should handle them, under policy the caller does not set. Providers can change without the system changing.",
+    "Requests are directed to the model, agent, or tool that should handle them, under policy the caller does not set. Providers can change without redefining the surrounding system architecture.",
   execution:
     "An approved action becomes a bounded transition: effects applied, state advanced, result returned. Partial and failed transitions are handled by the runtime, not the prompt.",
   telemetry:
