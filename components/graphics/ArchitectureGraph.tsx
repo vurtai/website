@@ -130,6 +130,8 @@ export function ArchitectureGraph({
 }) {
   const narrow = useNarrow();
   const reduced = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => { setMounted(true); }, []);
   const L = narrow ? NARROW : WIDE;
   const activeIndex = MODULES.findIndex((m) => m.key === active);
 
@@ -237,13 +239,13 @@ export function ArchitectureGraph({
               d={L.edgeIn(i)}
               stroke={on ? "var(--color-vurt)" : rule}
               strokeDasharray={on ? undefined : "3 5"}
-              className={on && !reduced ? "vurt-edge" : undefined}
+              className={on && mounted && !reduced ? "vurt-edge" : undefined}
             />
             <path
               d={L.edgeOut(i)}
               stroke={on ? "var(--color-vurt)" : rule}
               strokeDasharray={on ? undefined : "3 5"}
-              className={on && !reduced ? "vurt-edge" : undefined}
+              className={on && mounted && !reduced ? "vurt-edge" : undefined}
             />
           </g>
         );
